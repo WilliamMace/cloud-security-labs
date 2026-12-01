@@ -1,0 +1,6 @@
+aws_region                   = "us-east-1"
+name_prefix                  = "lab-log02"
+alarm_email                  = "you@example.com"
+enable_guardduty             = true
+enable_bucket_force_destroy  = false
+log_retention_days           = 90

@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars (gitignored) and edit.
+# Do not put real employer account data here.
+
+aws_region               = "us-east-1"
+name_prefix              = "lab-iam01"
+password_min_length      = 14
+password_max_age_days    = 90
+password_reuse_prevention = 24
+operator_bucket_arn      = ""

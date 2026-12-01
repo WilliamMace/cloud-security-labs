@@ -1,0 +1,66 @@
+{
+  "comment": "Synthetic AWS Config-style export for offline lab use. Not from a real account.",
+  "exportedAt": "2026-12-01T00:00:00Z",
+  "resources": [
+    {
+      "resourceType": "AWS::S3::Bucket",
+      "resourceId": "acme-lab-compliant-data",
+      "configuration": {
+        "encryption": { "enabled": true, "algorithm": "aws:kms" },
+        "publicAccessBlock": {
+          "blockPublicAcls": true,
+          "blockPublicPolicy": true,
+          "ignorePublicAcls": true,
+          "restrictPublicBuckets": true
+        },
+        "secureTransportOnly": true
+      }
+    },
+    {
+      "resourceType": "AWS::S3::Bucket",
+      "resourceId": "acme-lab-public-legacy",
+      "configuration": {
+        "encryption": { "enabled": false },
+        "publicAccessBlock": {
+          "blockPublicAcls": false,
+          "blockPublicPolicy": false,
+          "ignorePublicAcls": false,
+          "restrictPublicBuckets": false
+        },
+        "secureTransportOnly": false
+      }
+    },
+    {
+      "resourceType": "AWS::CloudTrail::Trail",
+      "resourceId": "acme-lab-management",
+      "configuration": {
+        "isLogging": true,
+        "isMultiRegionTrail": true,
+        "logFileValidationEnabled": true
+      }
+    },
+    {
+      "resourceType": "AWS::CloudTrail::Trail",
+      "resourceId": "acme-lab-old-trail",
+      "configuration": {
+        "isLogging": false,
+        "isMultiRegionTrail": false,
+        "logFileValidationEnabled": false
+      }
+    },
+    {
+      "resourceType": "AWS::KMS::Key",
+      "resourceId": "alias/acme-lab-data",
+      "configuration": {
+        "keyRotationEnabled": true
+      }
+    },
+    {
+      "resourceType": "AWS::KMS::Key",
+      "resourceId": "alias/acme-lab-legacy",
+      "configuration": {
+        "keyRotationEnabled": false
+      }
+    }
+  ]
+}
